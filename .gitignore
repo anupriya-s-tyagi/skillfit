@@ -1,0 +1,15 @@
+.env
+__pycache__/
+usage_log.json
+raw_runs*.json
+test_results/
+*.zip
+*_old*.py
+*.pdf
+.claude/
+.streamlit/secrets.toml
+.git_backup/
+index_old.html
+streamlit_app.py
+.streamlit/
+analyzer_aggregate_2007.py

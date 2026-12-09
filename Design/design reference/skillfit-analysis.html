@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillFit — Analysis</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f5f4ee;
+    padding: 40px 20px;
+    color: #1B1B1B;
+  }
+  .card { background: #ffffff; border-radius: 16px; border: 0.5px solid #e6e4dd; padding: 2rem 2.5rem; max-width: 960px; margin: 0 auto; }
+
+  .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+  .wordmark { display: flex; align-items: center; gap: 8px; }
+  .wordmark p { font-size: 17px; font-weight: 500; font-style: italic; margin: 0; }
+  .nav { display: flex; gap: 8px; font-size: 13px; }
+  .nav span { padding: 8px 16px; border-radius: 8px; color: #6b6a63; }
+  .nav span.active { background: #f2f0ea; color: #1B1B1B; }
+
+  .input-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .field { background: #f2f0ea; border: 0.5px solid #e6e4dd; border-radius: 8px; padding: 16px 18px; position: relative; }
+  .field label { font-size: 14px; font-weight: 500; display: block; margin: 0 0 10px; padding-right: 24px; }
+  .field textarea { width: 100%; border: none; background: transparent; outline: none; resize: none; font-size: 13px; color: #1B1B1B; font-family: inherit; line-height: 1.6; overflow: hidden; min-height: 44px; padding: 0; }
+  .field textarea::placeholder { color: #a3a19a; }
+  .expand-btn { position: absolute; top: 14px; right: 14px; background: none; border: none; color: #a3a19a; cursor: pointer; padding: 4px; display: flex; }
+  .expand-btn:hover, .expand-btn:focus-visible { color: #1B1B1B; }
+  .expand-btn svg { width: 15px; height: 15px; }
+
+  .run-btn { display: block; width: 40%; min-width: 200px; margin: 0 auto 24px; background: #97C459; color: #173404; border: none; border-radius: 8px; padding: 13px; font-size: 13px; font-weight: 500; cursor: pointer; }
+
+  .results-row { display: grid; grid-template-columns: 0.42fr 1.58fr; gap: 16px; margin-bottom: 16px; }
+  .score-card { background: #f2f0ea; border-radius: 14px; padding: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .score-card p.fit { font-size: 13px; font-weight: 500; margin: 10px 0 0; text-align: center; }
+  .score-card p.sub { font-size: 11px; color: #6b6a63; margin: 2px 0 0; text-align: center; }
+
+  .matches-card { background: #f2f0ea; border-radius: 14px; padding: 28px; }
+  .tabs { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+  .tabs span { font-size: 13px; padding: 9px 18px; border-radius: 8px; color: #6b6a63; }
+  .tabs span.active { background: #C0DD97; color: #173404; font-weight: 500; }
+  .tip { position: relative; display: inline-flex; align-items: center; gap: 4px; cursor: help; }
+  .tip svg { width: 14px; height: 14px; }
+  .tip-bubble { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); width: 220px; background: #1B1B1B; color: #F2F0EA; font-size: 11px; line-height: 1.5; padding: 10px 12px; border-radius: 8px; opacity: 0; visibility: hidden; transition: opacity .15s ease; z-index: 5; }
+  .tip:hover .tip-bubble, .tip:focus-within .tip-bubble { opacity: 1; visibility: visible; }
+
+  .item-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+  .item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: #ffffff; border-radius: 8px; font-size: 14px; }
+  .item .status { font-weight: 500; font-size: 13px; }
+  .status.strong { color: #3B6D11; }
+  .status.partial { color: #639922; }
+
+  .priorities-card { background: #f2f0ea; border-radius: 14px; padding: 24px; }
+  .priorities-card h3 { font-size: 15px; font-weight: 500; margin: 0 0 14px; }
+  .priority-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .priority-item { display: flex; align-items: center; gap: 10px; background: #ffffff; border-radius: 8px; padding: 12px 14px; }
+  .priority-badge { width: 22px; height: 22px; border-radius: 50%; background: #97C459; color: #173404; font-size: 12px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .priority-item span.label { font-size: 14px; }
+
+  @media (max-width: 800px) {
+    .input-row, .results-row, .priority-grid, .item-grid { grid-template-columns: 1fr; }
+    .card { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="topbar">
+    <div class="wordmark">
+      <svg viewBox="0 0 200 200" width="24" height="24">
+        <g transform="rotate(-90 100 100)">
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#639922" stroke-width="16" stroke-linecap="round" stroke-dasharray="203.0 236.8" stroke-dashoffset="0"></circle>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#639922" stroke-width="16" stroke-linecap="round" stroke-dasharray="76.1 363.7" stroke-dashoffset="-239.6"></circle>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#639922" stroke-width="16" stroke-linecap="round" stroke-dasharray="50.8 389.0" stroke-dashoffset="-352.4"></circle>
+        </g>
+      </svg>
+      <p>SkillFit</p>
+    </div>
+    <div class="nav">
+      <span class="active">New analysis</span>
+      <span>History</span>
+      <span>Settings</span>
+    </div>
+  </div>
+
+  <div class="input-row">
+    <div class="field">
+      <label for="skills">Skills & experience</label>
+      <button class="expand-btn" aria-label="Expand field" onclick="toggleExpand(this)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+      </button>
+      <textarea id="skills" placeholder="Python, SQL, stakeholder comms..." style="max-height: 90px;" oninput="autoGrow(this)"></textarea>
+    </div>
+    <div class="field">
+      <label for="jobdesc">Job description</label>
+      <button class="expand-btn" aria-label="Expand field" onclick="toggleExpand(this)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+      </button>
+      <textarea id="jobdesc" placeholder="Paste the posting here..." style="max-height: 90px;" oninput="autoGrow(this)"></textarea>
+    </div>
+  </div>
+
+  <button class="run-btn">Run analysis</button>
+
+  <div class="results-row">
+
+    <div class="score-card">
+      <svg viewBox="0 0 200 200" width="90" height="90" role="img" aria-label="Score ring showing 8 matches, 3 gaps, 2 unclear out of 13">
+        <g transform="rotate(-90 100 100)">
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#97C459" stroke-width="12" stroke-linecap="round" stroke-dasharray="230.1 209.8" stroke-dashoffset="0"></circle>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#EF9F27" stroke-width="12" stroke-linecap="round" stroke-dasharray="86.3 353.6" stroke-dashoffset="-252"></circle>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#5F5E5A" stroke-width="12" stroke-linecap="round" stroke-dasharray="57.5 382.3" stroke-dashoffset="-360.3"></circle>
+        </g>
+        <text x="100" y="100" text-anchor="middle" dominant-baseline="middle" font-size="30" font-weight="500" fill="#1B1B1B">8/13</text>
+      </svg>
+      <p class="fit">Partial fit</p>
+      <p class="sub">Solid foundation</p>
+    </div>
+
+    <div class="matches-card">
+      <div class="tabs">
+        <span class="active">Matches</span>
+        <span>Gaps</span>
+        <span class="tip">Needs detail
+          <svg viewBox="0 0 24 24" fill="#a3a19a" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <span class="tip-bubble">Needs-detail items are kept separate here so they don't inflate your matches or gaps — often fixable with more detail in your skills or the job description.</span>
+        </span>
+      </div>
+      <div class="item-grid">
+        <div class="item"><span>SQL proficiency</span><span class="status strong">Strong</span></div>
+        <div class="item"><span>Data analysis</span><span class="status partial">Partial</span></div>
+        <div class="item"><span>Stakeholder comms</span><span class="status strong">Strong</span></div>
+        <div class="item"><span>Python</span><span class="status strong">Strong</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="priorities-card">
+    <h3>Learning priorities</h3>
+    <div class="priority-grid">
+      <div class="priority-item"><span class="priority-badge">1</span><span class="label">A/B testing methodologies</span></div>
+      <div class="priority-item"><span class="priority-badge">2</span><span class="label">Product analytics stack</span></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function autoGrow(el) {
+  el.style.height = 'auto';
+  const max = parseInt(el.style.maxHeight) || 90;
+  el.style.height = Math.min(el.scrollHeight, max) + 'px';
+}
+function toggleExpand(btn) {
+  const field = btn.closest('.field');
+  const t = field.querySelector('textarea');
+  const big = t.dataset.big === '1';
+  t.dataset.big = big ? '0' : '1';
+  t.style.maxHeight = big ? '90px' : '260px';
+  autoGrow(t);
+}
+</script>
+</body>
+</html>

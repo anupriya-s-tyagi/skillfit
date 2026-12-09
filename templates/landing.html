@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block title %}SkillFit — Know exactly where you stand{% endblock %}
+
+{% block content %}
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="hero-wordmark">
+        {{ m.wordmark_ring('#CFE87E') }}
+        <p>SkillFit</p>
+      </div>
+      <h1>Know exactly where you stand for a role — before you apply</h1>
+      <p class="sub">Paste your skills and a job description. We'll break down your fit, so you know exactly what to work on.</p>
+      <a class="cta-btn" href="{{ url_for('analysis_page') }}">Start free analysis</a>
+    </div>
+    <div class="hero-visual">
+      <svg width="60" height="60" viewBox="0 0 60 60" style="position: absolute; top: 18px; left: 18px; opacity: 0.3;" aria-hidden="true">
+        <circle cx="6" cy="6" r="2.5" fill="#1B1B1B"></circle><circle cx="20" cy="6" r="2.5" fill="#1B1B1B"></circle><circle cx="34" cy="6" r="2.5" fill="#1B1B1B"></circle>
+        <circle cx="6" cy="20" r="2.5" fill="#1B1B1B"></circle><circle cx="20" cy="20" r="2.5" fill="#1B1B1B"></circle><circle cx="34" cy="20" r="2.5" fill="#1B1B1B"></circle>
+      </svg>
+      {{ m.data_ring(150, 20, "230.1 209.8", 0, "86.3 353.6", -252, "57.5 382.3", -360.3, aria_label="Decorative score ring illustration") }}
+    </div>
+  </div>
+
+  <div>
+    <p class="section-heading">What you'll see</p>
+    <p class="section-sub">Four things every analysis breaks down for you.</p>
+    <div class="tile-grid">
+
+      <div class="flip" tabindex="0" role="button" aria-label="Match score: How well you match the role you're aiming for.">
+        <div class="flip-inner" aria-hidden="true">
+          <div class="face" style="background: #F8CEDD;">
+            <span class="icon-badge">
+              {{ m.data_ring(38, 30, "230.1 209.8", 0, "86.3 353.6", -252, "57.5 382.3", -360.3) }}
+            </span>
+            <p class="title">Match score</p>
+          </div>
+          <div class="face face-back" style="background: #F8CEDD; color: #5b3a44;">
+            <p>How well you match the role you're aiming for.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" tabindex="0" role="button" aria-label="Strengths: Skills where you're already ahead.">
+        <div class="flip-inner" aria-hidden="true">
+          <div class="face" style="background: #DFF7EC;">
+            <span class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="#085041" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-0.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            </span>
+            <p class="title">Strengths</p>
+          </div>
+          <div class="face face-back" style="background: #DFF7EC; color: #085041;">
+            <p>Skills where you're already ahead.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" tabindex="0" role="button" aria-label="Learning areas: Skills worth building to strengthen your profile.">
+        <div class="flip-inner" aria-hidden="true">
+          <div class="face" style="background: #E9E77E;">
+            <span class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="#5b5a30" aria-hidden="true"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H6V4h5v8l2.5-1.5L16 12V4h2v16z"/></svg>
+            </span>
+            <p class="title">Learning areas</p>
+          </div>
+          <div class="face face-back" style="background: #E9E77E; color: #5b5a30;">
+            <p>Skills worth building to strengthen your profile.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" tabindex="0" role="button" aria-label="Gap areas: Key skills you're missing for this role.">
+        <div class="flip-inner" aria-hidden="true">
+          <div class="face" style="background: #FAEEDA;">
+            <span class="icon-badge">
+              <svg viewBox="0 0 24 24" fill="#633806" aria-hidden="true"><path d="M20.5,11H19V7c0-1.1-0.9-2-2-2h-4V3.5C13,2.12,11.88,1,10.5,1S8,2.12,8,3.5V5H4C2.9,5,2.01,5.9,2.01,7v3.8H3.5 c1.49,0,2.7,1.21,2.7,2.7s-1.21,2.7-2.7,2.7H2V20c0,1.1,0.9,2,2,2h3.8v-1.5c0-1.49,1.21-2.7,2.7-2.7s2.7,1.21,2.7,2.7V22H17 c1.1,0,2-0.9,2-2v-4h1.5c1.38,0,2.5-1.12,2.5-2.5S21.88,11,20.5,11z"/></svg>
+            </span>
+            <p class="title">Gap areas</p>
+          </div>
+          <div class="face face-back" style="background: #FAEEDA; color: #633806;">
+            <p>Key skills you're missing for this role.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+{% endblock %}

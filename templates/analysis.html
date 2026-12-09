@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+
+{% block title %}SkillFit — Analysis{% endblock %}
+
+{% block content %}
+<div id="gate-overlay" class="gate-overlay">
+  <div class="gate-card">
+    <div class="hero-wordmark">
+      {{ m.wordmark_ring('#CFE87E') }}
+      <p>SkillFit</p>
+    </div>
+    <p class="gate-sub">Enter your access code to continue.</p>
+    <input type="password" id="gate-input" class="gate-input" placeholder="Access code" autocomplete="off">
+    <div id="gate-error" class="gate-error"></div>
+    <button type="button" id="gate-submit" class="cta-btn gate-submit-btn">Continue</button>
+  </div>
+</div>
+
+<div class="card">
+
+  <div class="topbar">
+    <div class="wordmark">
+      {{ m.wordmark_ring('#639922') }}
+      <p>SkillFit</p>
+    </div>
+    {% include "_includes/nav.html" %}
+  </div>
+
+  <div class="input-row">
+    <div class="field">
+      <label for="skills">Skills & experience</label>
+      <button type="button" class="expand-btn" aria-label="Expand field" onclick="toggleExpand(this)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+      </button>
+      <textarea id="skills" placeholder="Python, SQL, stakeholder comms..." style="max-height: 90px;" oninput="autoGrow(this)"></textarea>
+    </div>
+    <div class="field">
+      <label for="jobdesc">Job description</label>
+      <button type="button" class="expand-btn" aria-label="Expand field" onclick="toggleExpand(this)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+      </button>
+      <textarea id="jobdesc" placeholder="Paste the posting here..." style="max-height: 90px;" oninput="autoGrow(this)"></textarea>
+    </div>
+  </div>
+
+  <button type="button" class="run-btn" id="run-btn">Run analysis</button>
+  <div class="loading-row">
+    <span class="loading-ring" id="loading-logo-ring-wrap">{{ m.wordmark_ring('#639922', size=18, elem_id='loading-logo-ring') }}</span>
+    <div id="status-line" class="status-line"></div>
+  </div>
+  <div id="error-container"></div>
+
+  <div class="results-row">
+
+    <div class="score-card">
+      <div id="score-ring">{{ m.empty_ring() }}</div>
+      <p class="fit" id="fit-label">Run your first analysis</p>
+      <p class="sub" id="fit-sub">to see your results here</p>
+    </div>
+
+    <div class="matches-card">
+      <div class="tabs">
+        <span class="active" data-tab="matches">Matches</span>
+        <span data-tab="gaps">Gaps</span>
+        <span class="tip" data-tab="needs-detail">Needs detail
+          <svg viewBox="0 0 24 24" fill="#a3a19a" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          <span class="tip-bubble">Needs-detail items are kept separate here so they don't inflate your matches or gaps — often fixable with more detail in your skills or the job description.</span>
+        </span>
+      </div>
+      <div class="item-grid" id="panel-matches"><p class="empty-note">Your matches will show up here.</p></div>
+      <div class="item-grid hidden" id="panel-gaps"><p class="empty-note">Your gaps will show up here.</p></div>
+      <div class="item-grid hidden" id="panel-needs-detail"><p class="empty-note">Anything needing a closer look will show up here.</p></div>
+    </div>
+
+  </div>
+
+  <div class="priorities-card">
+    <h3>Learning priorities</h3>
+    <div class="priority-grid" id="priority-grid"><p class="empty-note">Your learning priorities will show up here.</p></div>
+  </div>
+
+</div>
+{% endblock %}

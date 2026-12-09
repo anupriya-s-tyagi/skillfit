@@ -1,0 +1,30 @@
+{# SkillFit shared component macros: ring logo (wordmark) + data ring (score visualization) #}
+
+{% macro wordmark_ring(color, size=24, elem_id=None) %}
+<svg class="logo-ring-svg" viewBox="0 0 200 200" width="{{ size }}" height="{{ size }}" {% if elem_id %}id="{{ elem_id }}"{% endif %}>
+  <g transform="rotate(-90 100 100)">
+    <circle cx="100" cy="100" r="70" fill="none" stroke="{{ color }}" stroke-width="16" stroke-linecap="round" stroke-dasharray="203.0 236.8" stroke-dashoffset="0"></circle>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="{{ color }}" stroke-width="16" stroke-linecap="round" stroke-dasharray="76.1 363.7" stroke-dashoffset="-239.6"></circle>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="{{ color }}" stroke-width="16" stroke-linecap="round" stroke-dasharray="50.8 389.0" stroke-dashoffset="-352.4"></circle>
+  </g>
+</svg>
+{% endmacro %}
+
+{% macro empty_ring(size=90, stroke=12) %}
+<svg viewBox="0 0 200 200" width="{{ size }}" height="{{ size }}" role="img" aria-label="No analysis run yet">
+  <circle cx="100" cy="100" r="70" fill="none" stroke="#a3a19a" stroke-width="{{ stroke }}" stroke-linecap="round" stroke-dasharray="6 12"></circle>
+</svg>
+{% endmacro %}
+
+{% macro data_ring(size, stroke, matched_dash, matched_offset, gap_dash, gap_offset, unclear_dash, unclear_offset, center_text=None, aria_label=None) %}
+<svg viewBox="0 0 200 200" width="{{ size }}" height="{{ size }}" {% if aria_label %}role="img" aria-label="{{ aria_label }}"{% endif %}>
+  <g transform="rotate(-90 100 100)">
+    <circle cx="100" cy="100" r="70" fill="none" stroke="#97C459" stroke-width="{{ stroke }}" stroke-linecap="round" stroke-dasharray="{{ matched_dash }}" stroke-dashoffset="{{ matched_offset }}"></circle>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="#EF9F27" stroke-width="{{ stroke }}" stroke-linecap="round" stroke-dasharray="{{ gap_dash }}" stroke-dashoffset="{{ gap_offset }}"></circle>
+    <circle cx="100" cy="100" r="70" fill="none" stroke="#5F5E5A" stroke-width="{{ stroke }}" stroke-linecap="round" stroke-dasharray="{{ unclear_dash }}" stroke-dashoffset="{{ unclear_offset }}"></circle>
+  </g>
+  {% if center_text %}
+  <text x="100" y="100" text-anchor="middle" dominant-baseline="middle" font-size="30" font-weight="500" fill="#1B1B1B">{{ center_text }}</text>
+  {% endif %}
+</svg>
+{% endmacro %}
